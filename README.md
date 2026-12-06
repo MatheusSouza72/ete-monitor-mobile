@@ -138,4 +138,106 @@ export interface RecomendacaoIA {
   ativo: boolean;
   atualizadoEm: string;
 }
-5. Estrutura no Firebase e Regras de SegurançaCloud Firestore: usuarios/{uid}, plantas/{plantaId}/analises/{analiseId}, plantas/{plantaId}/recomendacoes/{recomendacaoId} e plantas/{plantaId}/auditoria_geral/{logId}.Realtime Database: plantas/{plantaId}/telemetria/{parametro} e plantas/{plantaId}/equipamentos/{equipamentoId}.Regras de Segurança: Exigir usuário autenticado (request.auth != null), validar criadoPor.uid na criação e restringir edição/alteração de registros conforme o perfil (OPERADOR vs SUPERVISOR).6. Cronograma de Execução até o Dia 14/12PeríodoFaseObjetivo da Equipe06–07/12Base e ContratosRepositório, types/ete.ts, eteMock.ts, Firebase Auth (contas OPERADOR e SUPERVISOR), navegação e tema prontos.08–10/12Fluxo Core e AuditoriaDiagrama da ETE + gráficos, formulário completo com trilha de auditoria (criadoPor / historicoAlteracoes) e integração inicial da API Gemini (4 severidades).11–12/12Cloudinary, Filtros e PushUpload comprimido no Cloudinary, filtros do histórico por dias e autor, e Expo Notifications disparando em alerta crítico.13–14/12Testes e EntregaTeste completo multi-login + edição + filtros + foto + push + IA, correção de bugs e apresentação no dia 14.7. Divisão de Tarefas por IntegrantePessoa 1 — Autenticação Multi-Usuário, Core Mobile e Expo Notifications06–07/12:[ ] Inicializar projeto Expo com TypeScript, expo-router e configuração do .env.[ ] Implementar AuthContext conectado ao Firebase Auth e à coleção usuarios/{uid} (OPERADOR e SUPERVISOR).[ ] Criar tela de Login com suporte a contas distintas e troca rápida de operador/turno.[ ] Definir tema (Dark/Light Mode) e paleta das 4 severidades (CRITICO, ATENCAO, ESTAVEL, DICA).08–10/12:[ ] Criar cabeçalho global exibindo o usuário ativo e banner fixo para alerta crítico.[ ] Aplicar bloqueios visuais/de ação conforme perfil (OPERADOR vs SUPERVISOR).11–12/12:[ ] Integrar expo-notifications, solicitar permissões, salvar pushToken no Firestore e configurar navegação ao clicar na notificação.13–14/12:[ ] Validar troca de contas, restrições de perfil e notificações em dispositivo físico.Pessoa 2 — Diagrama, Formulário Completo, Cloudinary e Histórico Filtrado06–07/12:[ ] Desenvolver componente SVG interativo do fluxo da ETE e estrutura das telas usando eteMock.ts.08–10/12:[ ] Criar formulário completo de inserção de análises (parâmetro, valor, unidade automática, ponto de coleta/equipamento, tipo LABORATORIO/CAMPO/OCORRENCIA, turno MANHA/TARDE/NOITE, observação).[ ] Implementar gráficos históricos por parâmetro com faixas de limite.11–12/12:[ ] Integrar expo-image-picker + expo-image-manipulator (compressão) + upload para Cloudinary (fotoUrl e fotoPublicId), tratando falhas de rede sem perder os dados preenchidos.[ ] Implementar histórico com filtros por intervalo de dias (Hoje, 7 dias, 30 dias e período personalizado) e autor (criadoPor.uid).[ ] Implementar modal de edição e visualização expansível da trilha de alterações (campo, valorAnterior → valorNovo, autor e data/hora).13–14/12:[ ] Testar filtros combinados, upload em rede fraca e ajustes de layout.Pessoa 3 — Firebase, Regras de Segurança, Auditoria e API Gemini06–07/12:[ ] Estruturar Cloud Firestore (usuarios, plantas/{id}/analises, plantas/{id}/recomendacoes, plantas/{id}/auditoria_geral) e Realtime Database (plantas/{id}/telemetria, plantas/{id}/equipamentos).[ ] Configurar Security Rules exigindo autenticação, vinculação de criadoPor.uid e permissões por perfil.[ ] Criar seed de contas/dados iniciais e auditService centralizado (criadoPor, atualizadoPor e historicoAlteracoes com diff de campos).08–10/12:[ ] Criar simulador de telemetria/cenários operacionais.[ ] Integrar API Gemini (via Cloud Function/backend) retornando JSON estruturado nas 4 severidades (CRITICO, ATENCAO, ESTAVEL, DICA) com fallback determinístico.11–12/12:[ ] Conectar disparo automático de notificação push quando uma recomendação CRITICO for gravada.13–14/12:[ ] Validar cenários críticos/normais, estabilidade da API Gemini/Firebase e ensaiar a demonstração.8. Fluxo de Trabalho e Roteiro de Validação (Dia 14)Branches e PRs: Trabalhar em branches curtas a partir de develop (feat/auth-push, feat/form-cloudinary-history, feat/gemini-audit) e fazer merge frequente com revisão rápida entre a equipe.Roteiro de Demonstração (Dia 14):Logar como Operador, preencher o formulário completo e anexar foto via Cloudinary.Trocar para Supervisor, editar o registro e mostrar o histórico de alterações com autor, data/hora e valores antes/depois.Filtrar o histórico por dias e por quem adicionou.Simular condição crítica, exibir o card gerado pela API Gemini e confirmar o alerta via Expo Notifications.
+
+5. Estrutura no Firebase e Regras de Segurança
+
+Cloud Firestore: usuarios/{uid}, plantas/{plantaId}/analises/{analiseId}, plantas/{plantaId}/recomendacoes/{recomendacaoId} e plantas/{plantaId}/auditoria_geral/{logId}.
+
+Realtime Database: plantas/{plantaId}/telemetria/{parametro} e plantas/{plantaId}/equipamentos/{equipamentoId}.
+
+Regras de Segurança: Exigir usuário autenticado (request.auth != null), validar criadoPor.uid na criação e restringir edição/alteração de registros conforme o perfil (OPERADOR vs SUPERVISOR).
+
+6. Cronograma de Execução até o Dia 14/12
+Período,Fase,Objetivo da Equipe
+06–07/12,Base e Contratos,"Repositório, types/ete.ts, eteMock.ts, Firebase Auth (contas OPERADOR e SUPERVISOR), navegação e tema prontos."
+08–10/12,Fluxo Core e Auditoria,"Diagrama da ETE + gráficos, formulário completo com trilha de auditoria (criadoPor / historicoAlteracoes) e integração inicial da API Gemini (4 severidades)."
+11–12/12,"Cloudinary, Filtros e Push","Upload comprimido no Cloudinary, filtros do histórico por dias e autor, e Expo Notifications disparando em alerta crítico."
+13–14/12,Testes e Entrega,"Teste completo multi-login + edição + filtros + foto + push + IA, correção de bugs e apresentação no dia 14."
+
+7. Divisão de Tarefas por Integrante
+
+Pessoa 1 — Autenticação Multi-Usuário, Core Mobile e Expo Notifications
+06–07/12:
+
+[ ] Inicializar projeto Expo com TypeScript, expo-router e configuração do .env.
+
+[ ] Implementar AuthContext conectado ao Firebase Auth e à coleção usuarios/{uid} (OPERADOR e SUPERVISOR).
+
+[ ] Criar tela de Login com suporte a contas distintas e troca rápida de operador/turno.
+
+[ ] Definir tema (Dark/Light Mode) e paleta das 4 severidades (CRITICO, ATENCAO, ESTAVEL, DICA).
+
+08–10/12:
+
+[ ] Criar cabeçalho global exibindo o usuário ativo e banner fixo para alerta crítico.
+
+[ ] Aplicar bloqueios visuais/de ação conforme perfil (OPERADOR vs SUPERVISOR).
+
+11–12/12:
+
+[ ] Integrar expo-notifications, solicitar permissões, salvar pushToken no Firestore e configurar navegação ao clicar na notificação.
+
+13–14/12:
+
+[ ] Validar troca de contas, restrições de perfil e notificações em dispositivo físico.
+
+Pessoa 2 — Diagrama, Formulário Completo, Cloudinary e Histórico Filtrado
+06–07/12:
+
+[ ] Desenvolver componente SVG interativo do fluxo da ETE e estrutura das telas usando eteMock.ts.
+
+08–10/12:
+
+[ ] Criar formulário completo de inserção de análises (parâmetro, valor, unidade automática, ponto de coleta/equipamento, tipo LABORATORIO/CAMPO/OCORRENCIA, turno MANHA/TARDE/NOITE, observação).
+
+[ ] Implementar gráficos históricos por parâmetro com faixas de limite.
+
+11–12/12:
+
+[ ] Integrar expo-image-picker + expo-image-manipulator (compressão) + upload para Cloudinary (fotoUrl e fotoPublicId), tratando falhas de rede sem perder os dados preenchidos.
+
+[ ] Implementar histórico com filtros por intervalo de dias (Hoje, 7 dias, 30 dias e período personalizado) e autor (criadoPor.uid).
+
+[ ] Implementar modal de edição e visualização expansível da trilha de alterações (campo, valorAnterior → valorNovo, autor e data/hora).
+
+13–14/12:
+
+[ ] Testar filtros combinados, upload em rede fraca e ajustes de layout.
+
+Pessoa 3 — Firebase, Regras de Segurança, Auditoria e API Gemini
+06–07/12:
+
+[ ] Estruturar Cloud Firestore (usuarios, plantas/{id}/analises, plantas/{id}/recomendacoes, plantas/{id}/auditoria_geral) e Realtime Database (plantas/{id}/telemetria, plantas/{id}/equipamentos).
+
+[ ] Configurar Security Rules exigindo autenticação, vinculação de criadoPor.uid e permissões por perfil.
+
+[ ] Criar seed de contas/dados iniciais e auditService centralizado (criadoPor, atualizadoPor e historicoAlteracoes com diff de campos).
+
+08–10/12:
+
+[ ] Criar simulador de telemetria/cenários operacionais.
+
+[ ] Integrar API Gemini (via Cloud Function/backend) retornando JSON estruturado nas 4 severidades (CRITICO, ATENCAO, ESTAVEL, DICA) com fallback determinístico.
+
+11–12/12:
+
+[ ] Conectar disparo automático de notificação push quando uma recomendação CRITICO for gravada.
+
+13–14/12:
+
+[ ] Validar cenários críticos/normais, estabilidade da API Gemini/Firebase e ensaiar a demonstração.
+
+8. Fluxo de Trabalho e Roteiro de Validação (Dia 14)
+Branches e PRs: Trabalhar em branches curtas a partir de develop (feat/auth-push, feat/form-cloudinary-history, feat/gemini-audit) e fazer merge frequente com revisão rápida entre a equipe.
+
+Roteiro de Demonstração (Dia 14):
+
+Logar como Operador, preencher o formulário completo e anexar foto via Cloudinary.
+
+Trocar para Supervisor, editar o registro e mostrar o histórico de alterações com autor, data/hora e valores antes/depois.
+
+Filtrar o histórico por dias e por quem adicionou.
+
+Simular condição crítica, exibir o card gerado pela API Gemini e confirmar o alerta via Expo Notifications.
+
+
