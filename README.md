@@ -1,7 +1,8 @@
 # ete-monitor-mobile
+
 Sistema mobile de monitoramento e apoio operacional para Estações de Tratamento de Efluentes (ETE) desenvolvido com React Native, Firebase, Cloudinary e API Gemini.
 
-
+---
 
 # ETE Monitor Mobile — Guia de Desenvolvimento da Equipe (Entrega: 14/12)
 
@@ -25,7 +26,8 @@ Aplicativo mobile em **React Native (Expo + TypeScript)** para monitoramento ope
 ## 2. Configuração do Ambiente
 
 ### 2.1. Instalação
-bash
+
+```bash
 git clone <URL_DO_REPOSITORIO>
 cd ete-monitor-mobile
 npm install
