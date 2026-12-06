@@ -47,6 +47,7 @@ EXPO_PUBLIC_API_BASE_URL=
 A chave da API Gemini (GEMINI_API_KEY) deve ficar exclusivamente no backend / Cloud Functions, nunca em variáveis EXPO_PUBLIC_*
 
 3. Estrutura de Pastas
+   
 src/
 ├── app/                         # [Pessoa 1] Rotas (login, abas: visão geral, análises, ai, perfil)
 ├── contexts/                    # [Pessoa 1] AuthContext (sessão ativa e perfil OPERADOR/SUPERVISOR)
@@ -67,7 +68,8 @@ src/
 └── types/
     └── ete.ts                   # [Todos - 06–07/12] Interfaces únicas compartilhadas pela equipe
 
-4. Contrato Único de Dados (src/types/ete.ts)
+5. Contrato Único de Dados (src/types/ete.ts)
+   
 export type PerfilUsuario = "OPERADOR" | "SUPERVISOR";
 export type SeveridadeIA = "CRITICO" | "ATENCAO" | "ESTAVEL" | "DICA";
 export type ParametroETE =
@@ -142,73 +144,7 @@ export interface RecomendacaoIA {
   ativo: boolean;
   atualizadoEm: string;
 }
-6. TypeScriptexport type PerfilUsuario = "OPERADOR" | "SUPERVISOR";
-export type SeveridadeIA = "CRITICO" | "ATENCAO" | "ESTAVEL" | "DICA";
-export type ParametroETE = "pH" | "DBO" | "DQO" | "SOLIDOS" | "NUTRIENTES" | "OD" | "RETORNO_LODO";
-export type TurnoETE = "MANHA" | "TARDE" | "NOITE";
-export type TipoColeta = "LABORATORIO" | "CAMPO" | "OCORRENCIA";
 
-export interface UsuarioETE {
-  uid: string;
-  nome: string;
-  email: string;
-  perfil: PerfilUsuario;
-  pushToken?: string;
-}
-
-export interface AlteracaoCampo {
-  campo: string;
-  valorAnterior: string | number | null;
-  valorNovo: string | number | null;
-}
-
-export interface EventoAuditoria {
-  id: string;
-  acao: "CRIADO" | "EDITADO";
-  autor: Pick<UsuarioETE, "uid" | "nome" | "email" | "perfil">;
-  dataHora: string; // ISO 8601
-  alteracoes?: AlteracaoCampo[];
-}
-
-export interface EquipamentoETE {
-  id: string;
-  nome: string;
-  tipo: "TANQUE" | "BOMBA" | "SOPRADOR" | "VALVULA";
-  status: "OPERANDO" | "PARADO" | "FALHA";
-  atualizadoPor: Pick<UsuarioETE, "uid" | "nome" | "perfil">;
-  atualizadoEm: string;
-}
-
-export interface RegistroAnalise {
-  id: string;
-  parametro: ParametroETE;
-  valor: number;
-  unidade: string;
-  pontoColeta: string;
-  equipamentoId?: string;
-  turno: TurnoETE;
-  tipoColeta: TipoColeta;
-  observacao?: string;
-  fotoUrl?: string;
-  fotoPublicId?: string;
-  criadoPor: Pick<UsuarioETE, "uid" | "nome" | "email" | "perfil">;
-  criadoEm: string;
-  atualizadoPor?: Pick<UsuarioETE, "uid" | "nome" | "email" | "perfil">;
-  atualizadoEm?: string;
-  historicoAlteracoes: EventoAuditoria[];
-}
-
-export interface RecomendacaoIA {
-  id: string;
-  severidade: SeveridadeIA;
-  titulo: string;
-  descricao: string;
-  acaoSugerida: string;
-  parametro?: ParametroETE;
-  fonte: "GEMINI" | "FALLBACK_REGRA";
-  ativo: boolean;
-  atualizadoEm: string;
-}
 5. Cronograma de Execução até o Dia 14/12
 
 Período,Fase,Objetivo da Equipe
